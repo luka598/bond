@@ -1,24 +1,14 @@
-mod http_if;
+mod interfaces;
 
 #[tokio::main]
 async fn main() {
-    // bond_lib::bond::default::default(None);
-    let (agent,) = bond_lib::bond::default::default(None).await;
-    let agent_ctl = agent.new_ctl();
+    let args: Vec<String> = std::env::args().collect();
 
-    let join_a = tokio::spawn(agent.run());
-    let join_b = tokio::spawn(http_if::ws::run(agent_ctl));
+    let cmd = args.get(1);
 
-    tokio::signal::ctrl_c().await.unwrap();
-
-
-    // agent_ctl.send_message("main","RUN ls in shell").await;
-    // agent_ctl.send_message("main","Hello").await;
-    // agent_ctl.send_message("main","World").await;
-    // agent_ctl.send_message("main","::))").await;
-    // loop {
-    //     println!("{:?}", agent_ctl.recv().await);
-    // }
-
-    // join.await.unwrap();
+    match cmd.map(|x| x.as_str()) {
+        Some("cli") | None => todo!("cli not implemented"),
+        Some("print") => interfaces::print::main(&args[2..]).await,
+        Some(x) => eprintln!("Invalid mode \"{x}\""),
+    }
 }
