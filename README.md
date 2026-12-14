@@ -15,7 +15,8 @@ Minimal LLM harness in Rust. Structure:
     "temperature": "0.7",
     "reasoning_effort": "high",
     "providers": "provider/slug,other/provider",
-    "allow_fallbacks": "false"
+    "allow_fallbacks": "false",
+    "do_not_retain": "true"
 }
 ```
 

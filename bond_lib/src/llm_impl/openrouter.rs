@@ -81,6 +81,10 @@ async fn run_request(wire_messages: Vec<Value>, functions: &[FunctionSignature],
 
 fn encode_payload(wire_messages: Vec<Value>, functions: &[FunctionSignature], config: &HashMap<String, String>) -> Result<Value, String> {
     let mut provider = json!({ "allow_fallbacks": config.get("allow_fallbacks").map(|v| v == "true").unwrap_or(false) });
+    if config.get("do_not_retain").map(|v| v == "true").unwrap_or(false) {
+        provider["zdr"] = json!(true);
+        provider["data_collection"] = json!("deny");
+    }
     if let Some(list) = config.get("providers") {
         let order: Vec<&str> = list.split(',').map(str::trim).filter(|p| !p.is_empty()).collect();
         if !order.is_empty() {
